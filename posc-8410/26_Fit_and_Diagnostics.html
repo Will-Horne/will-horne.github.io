@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/tabby.min.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.7.32">
+
+  <meta name="author" content="Will Horne">
+  <title>POSC 8410 — Fall 2026 – POSC 8410: Model Fit and Diagnostics</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-f563837468303362081e247dddd440d0.css">
+  <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <!--
+    Make MathJax draw math with its own TeX fonts on every computer.
+
+    Quarto's revealjs format loads MathJax 2.7, which prefers math fonts that are
+    installed locally. macOS ships the STIX fonts, so on a Mac MathJax uses STIX,
+    and its accent placement does not fit them: hats and tildes sit off-center,
+    square roots come apart from their bar, and \underbrace draws badly. Windows
+    has no STIX and already gets the TeX fonts. This setting tells MathJax to skip
+    local fonts and always download its TeX web fonts. MathJax reads it at startup.
+  -->
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    "HTML-CSS": { availableFonts: [], preferredFont: null, webFont: "TeX" }
+  });
+  </script>
+  <!--
+    Make the "▼ Code" toggle above each shown code chunk small.
+
+    Quarto draws the toggle label at full body-text size (40px) and leaves a 1em
+    gap below it, so every chunk with a toggle costs about 87px of slide height.
+    This gives the label a fixed small size and removes the gap, so a toggle
+    costs about 24px. A fixed px size keeps it readable on {.smaller} slides too.
+  -->
+  <style>
+  .reveal details.code-fold { margin-bottom: 0; }
+  .reveal details.code-fold > summary { font-size: 16px; line-height: 1.5; }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">POSC 8410: Model Fit and Diagnostics</h1>
+  <p class="subtitle">Should you trust your results?</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Will Horne 
+</div>
+</div>
+</div>
+
+</section>
+<section id="where-we-are" class="slide level2">
+<h2>Where We Are</h2>
+<ul>
+<li class="fragment"><p>We can fit regressions, interpret them, and attach uncertainty</p></li>
+<li class="fragment"><p>Today: how to tell whether the model you fit is a <strong>reasonable description of your data</strong></p></li>
+</ul>
+<div class="fragment">
+<p>Not whether your finding is causal. That is next semester (and then forever and ever until you retire). This is the narrower question of whether the arithmetic is describing what you think it is.</p>
+</div>
+</section>
+<section>
+<section id="r2-and-its-limits" class="title-slide slide level1 center">
+<h1><span class="math inline">\(R^2\)</span> and Its Limits</h1>
+
+</section>
+<section id="what-r2-is" class="slide level2 smaller">
+<h2>What <span class="math inline">\(R^2\)</span> Is</h2>
+<p><span class="math display">\[R^2 = 1 - \frac{RSS}{TSS}\]</span></p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a><span class="fu">summary</span>(m1)<span class="sc">$</span>r.squared</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.654449</code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a><span class="fu">cor</span>(g07<span class="sc">$</span>lifeExp, <span class="fu">fitted</span>(m1))<span class="sc">^</span><span class="dv">2</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.654449</code></pre>
+</div>
+</div>
+<ul>
+<li class="fragment"><p>The proportional reduction in squared error from using your model instead of the mean</p></li>
+<li class="fragment"><p>Also the <strong>squared correlation</strong> between <span class="math inline">\(Y\)</span> and the fitted values: how closely the predictions track the outcome</p></li>
+<li class="fragment"><p>Bounded between 0 and 1 for models with an intercept</p></li>
+</ul>
+</section>
+<section id="what-it-is-not" class="slide level2">
+<h2>What It Is Not</h2>
+<ul>
+<li class="fragment"><p><strong>Not</strong> evidence the model is correct. A curved relationship fitted with a line can still post a high <span class="math inline">\(R^2\)</span>.</p></li>
+<li class="fragment"><p><strong>Not</strong> a measure of whether your coefficients are unbiased</p></li>
+<li class="fragment"><p><strong>Not</strong> comparable across different outcomes or samples</p></li>
+<li class="fragment"><p><strong>Not</strong> an indicator of importance - experiments often have tiny <span class="math inline">\(R^2\)</span> and crucial findings</p></li>
+</ul>
+<div class="fragment">
+<p>A randomized trial with <span class="math inline">\(R^2 = 0.02\)</span> can be the most credible piece in the literature. An observational model with <span class="math inline">\(R^2 = 0.85\)</span> can be worthless.</p>
+</div>
+</section>
+<section id="adjusted-r2" class="slide level2 smaller">
+<h2>Adjusted <span class="math inline">\(R^2\)</span></h2>
+<p><span class="math display">\[\bar{R}^2 = 1 - \frac{RSS/(n-k-1)}{TSS/(n-1)}\]</span></p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a></a><span class="fu">summary</span>(<span class="fu">lm</span>(lifeExp <span class="sc">~</span> lgdp, <span class="at">data =</span> g07))<span class="sc">$</span>adj.r.squared</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.6519808</code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a><span class="fu">summary</span>(<span class="fu">lm</span>(lifeExp <span class="sc">~</span> lgdp <span class="sc">+</span> continent, <span class="at">data =</span> g07))<span class="sc">$</span>adj.r.squared</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.7588141</code></pre>
+</div>
+</div>
+<div class="fragment">
+<ul>
+<li class="fragment"><p>Penalizes each added parameter, so it can go <strong>down</strong> when you add junk</p></li>
+<li class="fragment"><p>Better than raw <span class="math inline">\(R^2\)</span> for comparing nested models</p></li>
+<li class="fragment"><p>Still not a model-selection procedure: in the noise simulation earlier, pure junk still pushed it up.</p></li>
+</ul>
+</div>
+</section>
+<section id="residual-standard-error" class="slide level2">
+<h2>Residual Standard Error</h2>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a><span class="fu">sigma</span>(m1)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 7.122255</code></pre>
+</div>
+</div>
+<div class="fragment">
+<p>Typical miss: about <strong>7 years</strong> of life expectancy.</p>
+</div>
+<div class="fragment">
+<ul>
+<li class="fragment"><p>Expressed in the units of <span class="math inline">\(Y\)</span></p></li>
+<li class="fragment"><p>Compare it to the outcome’s own spread (<code>sd(g07$lifeExp)</code> is about 12) to gauge improvement</p></li>
+<li class="fragment"><p>More meaningful than <span class="math inline">\(R^2\)</span></p></li>
+</ul>
+</div>
+</section></section>
+<section>
+<section id="diagnostic-plots" class="title-slide slide level1 center">
+<h1>Diagnostic Plots</h1>
+
+</section>
+<section id="residuals-vs-fitted" class="slide level2">
+<h2>Residuals vs Fitted</h2>
+
+<img data-src="26_Fit_and_Diagnostics_files/figure-revealjs/unnamed-chunk-5-1.png" width="960" class="r-stretch"><ul>
+<li class="fragment"><p><strong>Left:</strong> a clear arc. The functional form is wrong.</p></li>
+<li class="fragment"><p><strong>Right:</strong> flatter, though the spread still narrows at the top</p></li>
+</ul>
+<div class="fragment">
+<p><strong>You want structureless noise.</strong> Any visible pattern is the model telling you what it missed.</p>
+</div>
+</section>
+<section id="why-fitted-and-not-observed" class="slide level2 smaller">
+<h2>Why Fitted and Not Observed?</h2>
+
+<img data-src="26_Fit_and_Diagnostics_files/figure-revealjs/unnamed-chunk-6-1.png" width="960" class="r-stretch"><ul>
+<li class="fragment"><p>Against <span class="math inline">\(Y\)</span> there is <strong>always</strong> an upward trend, even when the model is right: the slope is exactly <span class="math inline">\(1 - R^2\)</span>, here 0.35</p></li>
+<li class="fragment"><p>Against <span class="math inline">\(\hat{Y}\)</span> the trend is exactly zero, by construction. With the hat matrix from earlier, <span class="math inline">\(\hat{\mathbf{y}} = \mathbf{H}\mathbf{y}\)</span> and <span class="math inline">\(\mathbf{e} = (\mathbf{I} - \mathbf{H})\mathbf{y}\)</span>, and because <span class="math inline">\(\mathbf{HH} = \mathbf{H}\)</span>: <span class="math display">\[\hat{\mathbf{y}}'\mathbf{e} = \mathbf{y}'(\mathbf{H} - \mathbf{HH})\mathbf{y} = 0\]</span></p></li>
+</ul>
+<div class="fragment">
+<p>So any pattern <strong>against the fitted values</strong> is structure the model missed, not an artifact of the plot.</p>
+</div>
+</section>
+<section id="which-one-is-real" class="slide level2 smaller">
+<h2>Which One Is Real?</h2>
+<p>Eight panels come from fake data that the fitted model describes <strong>perfectly</strong>. One is the real data.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the simulation</summary>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a></a><span class="fu">set.seed</span>(<span class="dv">8410</span>)</span>
+<span id="cb11-2"><a></a>real_pos <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">9</span>, <span class="dv">1</span>)   <span class="co"># hide the real residuals in a random panel</span></span>
+<span id="cb11-3"><a></a>lineup <span class="ot">&lt;-</span> <span class="fu">map_dfr</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">9</span>, <span class="cf">function</span>(p) {</span>
+<span id="cb11-4"><a></a>  <span class="cf">if</span> (p <span class="sc">==</span> real_pos) <span class="fu">return</span>(<span class="fu">tibble</span>(<span class="at">panel =</span> p, <span class="at">fit =</span> <span class="fu">fitted</span>(m1), <span class="at">res =</span> <span class="fu">resid</span>(m1)))</span>
+<span id="cb11-5"><a></a>  y_fake <span class="ot">&lt;-</span> <span class="fu">fitted</span>(m1) <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(g07), <span class="dv">0</span>, <span class="fu">sigma</span>(m1))   <span class="co"># data the model describes perfectly</span></span>
+<span id="cb11-6"><a></a>  m_fake <span class="ot">&lt;-</span> <span class="fu">lm</span>(y_fake <span class="sc">~</span> g07<span class="sc">$</span>lgdp)</span>
+<span id="cb11-7"><a></a>  <span class="fu">tibble</span>(<span class="at">panel =</span> p, <span class="at">fit =</span> <span class="fu">fitted</span>(m_fake), <span class="at">res =</span> <span class="fu">resid</span>(m_fake))</span>
+<span id="cb11-8"><a></a>})</span>
+<span id="cb11-9"><a></a></span>
+<span id="cb11-10"><a></a><span class="fu">ggplot</span>(lineup, <span class="fu">aes</span>(fit, res)) <span class="sc">+</span></span>
+<span id="cb11-11"><a></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb11-12"><a></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">6</span>, <span class="at">color =</span> <span class="st">"#522D80"</span>, <span class="at">size =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb11-13"><a></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>panel, <span class="at">ncol =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb11-14"><a></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fitted values"</span>, <span class="at">y =</span> <span class="st">"Residuals"</span>) <span class="sc">+</span></span>
+<span id="cb11-15"><a></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+
+</div>
+<img data-src="26_Fit_and_Diagnostics_files/figure-revealjs/unnamed-chunk-7-1.png" width="960" class="r-stretch"><div class="fragment">
+<p>Real data: panel 5. The spread narrows at the top and a few countries sit far below. <strong>If you can pick out the real panel, the model is missing something</strong> (a <em>lineup</em>, Buja et al.&nbsp;2009).</p>
+</div>
+</section>
+<section id="what-patterns-mean" class="slide level2">
+<h2>What Patterns Mean</h2>
+<ul>
+<li class="fragment"><p><strong>A curve</strong> → wrong functional form. Transform, or add a squared term.</p></li>
+<li class="fragment"><p><strong>A fan or funnel</strong> → heteroskedasticity. Robust standard errors.</p></li>
+<li class="fragment"><p><strong>Clusters or bands</strong> → an omitted grouping variable, or a discrete outcome</p></li>
+<li class="fragment"><p><strong>Isolated extreme points</strong> → influential observations, coming next</p></li>
+</ul>
+</section>
+<section id="color-by-what-you-left-out" class="slide level2 smaller">
+<h2>Color by What You Left Out</h2>
+
+<img data-src="26_Fit_and_Diagnostics_files/figure-revealjs/unnamed-chunk-8-1.png" width="960" class="r-stretch"><ul>
+<li class="fragment"><p>Income alone leaves African countries 4.1 years below the line on average, and the Americas 3.7 above</p></li>
+<li class="fragment"><p>Add continent and every continent’s residuals average <strong>exactly</strong> zero: <span class="math inline">\(\mathbf{X}'\mathbf{e} = \mathbf{0}\)</span> has one equation per dummy column</p></li>
+<li class="fragment"><p>Plot residuals against variables you <strong>left out</strong>. A pattern there is a candidate for the model</p></li>
+</ul>
+</section>
+<section id="normality-of-residuals" class="slide level2 smaller">
+<h2>Normality of Residuals</h2>
+
+<img data-src="26_Fit_and_Diagnostics_files/figure-revealjs/unnamed-chunk-10-1.png" width="960" class="r-stretch"><ul>
+<li class="fragment"><p>Deviation in the lower tail — some countries do far worse than predicted</p></li>
+<li class="fragment"><p><strong>This matters least of all the assumptions.</strong> The CLT means inference is fine in large samples regardless.</p></li>
+</ul>
+<div class="fragment">
+<p>Do not reject a model because a QQ plot is imperfect. Do look at <em>which</em> cases sit in the tails.</p>
+</div>
+</section></section>
+<section>
+<section id="influence" class="title-slide slide level1 center">
+<h1>Influence</h1>
+
+</section>
+<section id="not-all-points-count-equally" class="slide level2">
+<h2>Not All Points Count Equally</h2>
+<ul>
+<li class="fragment"><p><strong>Leverage</strong> — how unusual a case is in its <span class="math inline">\(X\)</span> values</p></li>
+<li class="fragment"><p><strong>Residual</strong> — how badly the model predicts it</p></li>
+<li class="fragment"><p><strong>Influence</strong> — how much the fit would change if you dropped it</p></li>
+</ul>
+<div class="fragment">
+<p>High influence requires both unusual <span class="math inline">\(X\)</span> <strong>and</strong> a large residual. Cook’s distance combines them.</p>
+</div>
+</section>
+<section id="leverage-is-h_ii" class="slide level2 smaller">
+<h2>Leverage Is <span class="math inline">\(h_{ii}\)</span></h2>
+<p>Earlier we met the hat matrix <span class="math inline">\(\mathbf{H} = \mathbf{X}(\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}'\)</span>, which projects <span class="math inline">\(\mathbf{y}\)</span> onto the plane spanned by the columns of <span class="math inline">\(\mathbf{X}\)</span>. Its diagonal is leverage.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a></a>X <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(m1)</span>
+<span id="cb12-2"><a></a>H <span class="ot">&lt;-</span> X <span class="sc">%*%</span> <span class="fu">solve</span>(<span class="fu">t</span>(X) <span class="sc">%*%</span> X) <span class="sc">%*%</span> <span class="fu">t</span>(X)</span>
+<span id="cb12-3"><a></a><span class="fu">all.equal</span>(<span class="fu">unname</span>(<span class="fu">diag</span>(H)), <span class="fu">unname</span>(<span class="fu">hatvalues</span>(m1)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a></a><span class="fu">mean</span>(<span class="fu">hatvalues</span>(m1))   <span class="co"># (k + 1) / n</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.01408451</code></pre>
+</div>
+</div>
+<ul>
+<li class="fragment"><p>Row <span class="math inline">\(i\)</span> of <span class="math inline">\(\hat{\mathbf{y}} = \mathbf{H}\mathbf{y}\)</span> says <span class="math inline">\(\hat{Y}_i = h_{ii}Y_i + \sum_{j \neq i} h_{ij}Y_j\)</span>, so <span class="math inline">\(h_{ii}\)</span> is how much <span class="math inline">\(Y_i\)</span> pulls its <strong>own</strong> fitted value</p></li>
+<li class="fragment"><p>Leverages average <span class="math inline">\((k+1)/n\)</span>. A common rule flags anything above <strong>twice</strong> that: here 4 countries, the four poorest in the data</p></li>
+</ul>
+</section>
+<section id="they-are-genuinely-different" class="slide level2">
+<h2>They Are Genuinely Different</h2>
+
+<img data-src="26_Fit_and_Diagnostics_files/figure-revealjs/unnamed-chunk-12-1.png" width="960" class="r-stretch"><p>Point size is Cook’s distance. <strong>The influential cases are high on the vertical axis, not the horizontal one.</strong></p>
+</section>
+<section id="reading-that-plot" class="slide level2 smaller">
+<h2>Reading That Plot</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">country</th>
+<th style="text-align: right;">leverage</th>
+<th style="text-align: right;">resid</th>
+<th style="text-align: right;">cooksD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Congo, Dem. Rep.</td>
+<td style="text-align: right;">0.042</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Liberia</td>
+<td style="text-align: right;">0.033</td>
+<td style="text-align: right;">-2.7</td>
+<td style="text-align: right;">0.002</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Burundi</td>
+<td style="text-align: right;">0.032</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li class="fragment"><p>The <strong>highest-leverage</strong> countries are the very poorest — unusual in <span class="math inline">\(X\)</span>, sitting at the far left of the income range</p></li>
+<li class="fragment"><p>But their residuals are tiny. The model predicts them well.</p></li>
+<li class="fragment"><p>So they have <strong>almost no influence</strong>, despite being extreme in <span class="math inline">\(X\)</span></p></li>
+</ul>
+<div class="fragment">
+<p>Compare that to Swaziland and Botswana: ordinary incomes, enormous residuals, and the largest Cook’s distances in the data.</p>
+</div>
+</section>
+<section id="cooks-distance" class="slide level2 smaller">
+<h2>Cook’s Distance</h2>
+<p><span class="math display">\[D_i = \underbrace{\frac{e_i^2}{(k+1)\,s^2}}_{\text{badly predicted}} \times \underbrace{\frac{h_{ii}}{(1-h_{ii})^2}}_{\text{unusual in } X}\]</span></p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a>h <span class="ot">&lt;-</span> <span class="fu">hatvalues</span>(m1); e <span class="ot">&lt;-</span> <span class="fu">resid</span>(m1); s2 <span class="ot">&lt;-</span> <span class="fu">sigma</span>(m1)<span class="sc">^</span><span class="dv">2</span>; k <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb16-2"><a></a>D <span class="ot">&lt;-</span> e<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> ((k <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">*</span> s2) <span class="sc">*</span> h <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> h)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb16-3"><a></a><span class="fu">all.equal</span>(D, <span class="fu">cooks.distance</span>(m1))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+</div>
+<ul>
+<li class="fragment"><p>A <strong>product</strong>: a big residual with little leverage, or big leverage with a small residual, stays small</p></li>
+<li class="fragment"><p>A common rule flags <span class="math inline">\(D_i &gt; 4/n\)</span>. Here that is 7 countries, every one in sub-Saharan Africa</p></li>
+</ul>
+</section>
+<section id="the-trichotomy" class="slide level2 smaller">
+<h2>The Trichotomy</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Unusual in <span class="math inline">\(X\)</span>?</th>
+<th>Badly predicted?</th>
+<th>Moves the fit?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>High leverage</strong></td>
+<td>yes</td>
+<td>not necessarily</td>
+<td>only if also badly predicted</td>
+</tr>
+<tr class="even">
+<td><strong>Outlier</strong></td>
+<td>not necessarily</td>
+<td>yes</td>
+<td>only if also unusual in <span class="math inline">\(X\)</span></td>
+</tr>
+<tr class="odd">
+<td><strong>Influential</strong></td>
+<td>yes</td>
+<td>yes</td>
+<td><strong>yes</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<p><strong>You need both to matter.</strong> A point far out in <span class="math inline">\(X\)</span> that sits on the line just anchors it; a badly predicted point in the middle of the data has little leverage to pull with.</p>
+</div>
+</section>
+<section id="who-is-driving-this-fit" class="slide level2 smaller">
+<h2>Who Is Driving This Fit?</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">country</th>
+<th style="text-align: right;">cooksD</th>
+<th style="text-align: right;">residual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Botswana</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">-22.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Swaziland</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">-25.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Equatorial Guinea</td>
+<td style="text-align: right;">0.042</td>
+<td style="text-align: right;">-21.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Angola</td>
+<td style="text-align: right;">0.039</td>
+<td style="text-align: right;">-23.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">South Africa</td>
+<td style="text-align: right;">0.037</td>
+<td style="text-align: right;">-21.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="fragment">
+<ul>
+<li class="fragment"><p>Swaziland, Botswana, Angola, Equatorial Guinea — all roughly 20+ years below what income predicts</p></li>
+<li class="fragment"><p>These are not data errors. In 2007 they were among the countries hardest hit by HIV/AIDS.</p></li>
+</ul>
+</div>
+<div class="fragment">
+<p><strong>An outlier is a finding!</strong> The model is telling you income does not explain these cases, which is substantively the interesting part.</p>
+</div>
+</section>
+<section id="what-not-to-do" class="slide level2 smaller">
+<h2>What Not To Do</h2>
+<ul>
+<li class="fragment"><p>Do check flagged cases for <strong>data errors</strong> first: a turnout of 140% or an age of -3 gets fixed or dropped</p></li>
+<li class="fragment"><p>Do not delete real influential points to improve fit</p></li>
+<li class="fragment"><p>Do report whether your conclusions depend on them</p></li>
+</ul>
+<div class="fragment">
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a></a><span class="fu">coef</span>(m1)[<span class="st">"lgdp"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>    lgdp 
+7.202802 </code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a></a><span class="fu">coef</span>(<span class="fu">lm</span>(lifeExp <span class="sc">~</span> lgdp,</span>
+<span id="cb20-2"><a></a>        <span class="at">data =</span> g07 <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span>country <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Swaziland"</span>, <span class="st">"Botswana"</span>,</span>
+<span id="cb20-3"><a></a>                                             <span class="st">"Angola"</span>, <span class="st">"Equatorial Guinea"</span>))))[<span class="st">"lgdp"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>    lgdp 
+7.308817 </code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="a-sensible-workflow" class="slide level2">
+<h2>A Sensible Workflow</h2>
+<ol type="1">
+<li class="fragment"><p><strong>Plot the raw data</strong> before fitting anything</p></li>
+<li class="fragment"><p>Fit, then plot residuals against fitted values</p></li>
+<li class="fragment"><p>Check influence, and look at <em>which</em> cases are influential</p></li>
+<li class="fragment"><p>Refit under a reasonable alternative and see whether conclusions move</p></li>
+<li class="fragment"><p>Report what you found, including what did not change</p></li>
+</ol>
+<div class="fragment">
+<p>That last step is what separates a robustness check from p-hacking.</p>
+</div>
+</section>
+<section id="you-try" class="slide level2">
+<h2>You Try</h2>
+<ol type="1">
+<li class="fragment"><p>Fit <code>ft_police ~ ft_blm</code> on the ANES and build a lineup of its residuals. Can a classmate pick out the real panel? What gives it away?</p></li>
+<li class="fragment"><p>Compare <span class="math inline">\(R^2\)</span> and residual standard error for <code>lifeExp ~ gdpPercap</code> versus the logged version.</p></li>
+<li class="fragment"><p>Find the five highest Cook’s distance countries for the logged model. Do you recognize a pattern?</p></li>
+<li class="fragment"><p>Refit without them. Does your substantive conclusion change? Would you report it?</p></li>
+</ol>
+</section>
+<section id="for-next-time" class="slide level2">
+<h2>For Next Time</h2>
+<ul>
+<li class="fragment"><p><strong>Read:</strong> Spirling and Stewart, “What Good Is a Regression?”; Huntington-Klein, Ch. 13</p></li>
+<li class="fragment"><p>Next class: <strong>what regression cannot do</strong> — bad controls, omitted variables, and reading tables critically</p></li>
+</ul>
+
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
+            }
+            return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
