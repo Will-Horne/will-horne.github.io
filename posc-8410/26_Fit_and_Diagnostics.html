@@ -614,7 +614,7 @@ Will Horne
 </div>
 <div class="fragment">
 <ul>
-<li class="fragment"><p>Swaziland, Botswana, Angola, Equatorial Guinea — all roughly 20+ years below what income predicts</p></li>
+<li class="fragment"><p>Swaziland, Botswana, Equatorial Guinea, Angola, South Africa — all 20+ years below what income predicts</p></li>
 <li class="fragment"><p>These are not data errors. In 2007 they were among the countries hardest hit by HIV/AIDS.</p></li>
 </ul>
 </div>
@@ -633,7 +633,8 @@ Will Horne
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a></a><span class="fu">coef</span>(m1)[<span class="st">"lgdp"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a></a>top5 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Swaziland"</span>, <span class="st">"Botswana"</span>, <span class="st">"Equatorial Guinea"</span>, <span class="st">"Angola"</span>, <span class="st">"South Africa"</span>)</span>
+<span id="cb18-2"><a></a><span class="fu">coef</span>(m1)[<span class="st">"lgdp"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>    lgdp 
@@ -641,13 +642,11 @@ Will Horne
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a></a><span class="fu">coef</span>(<span class="fu">lm</span>(lifeExp <span class="sc">~</span> lgdp,</span>
-<span id="cb20-2"><a></a>        <span class="at">data =</span> g07 <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span>country <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Swaziland"</span>, <span class="st">"Botswana"</span>,</span>
-<span id="cb20-3"><a></a>                                             <span class="st">"Angola"</span>, <span class="st">"Equatorial Guinea"</span>))))[<span class="st">"lgdp"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a></a><span class="fu">coef</span>(<span class="fu">lm</span>(lifeExp <span class="sc">~</span> lgdp, <span class="at">data =</span> g07 <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span>country <span class="sc">%in%</span> top5)))[<span class="st">"lgdp"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>    lgdp 
-7.308817 </code></pre>
+7.354504 </code></pre>
 </div>
 </div>
 </div>
