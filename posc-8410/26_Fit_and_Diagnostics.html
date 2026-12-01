@@ -388,29 +388,19 @@ Will Horne
 <p>Real data: panel 5. The spread narrows at the top and a few countries sit far below. <strong>If you can pick out the real panel, the model is missing something</strong> (a <em>lineup</em>, Buja et al.&nbsp;2009).</p>
 </div>
 </section>
-<section id="what-patterns-mean" class="slide level2">
-<h2>What Patterns Mean</h2>
-<ul>
-<li class="fragment"><p><strong>A curve</strong> → wrong functional form. Transform, or add a squared term.</p></li>
-<li class="fragment"><p><strong>A fan or funnel</strong> → heteroskedasticity. Robust standard errors.</p></li>
-<li class="fragment"><p><strong>Clusters or bands</strong> → an omitted grouping variable, or a discrete outcome</p></li>
-<li class="fragment"><p><strong>Isolated extreme points</strong> → influential observations, coming next</p></li>
-</ul>
-</section>
 <section id="color-by-what-you-left-out" class="slide level2 smaller">
 <h2>Color by What You Left Out</h2>
 
 <img data-src="26_Fit_and_Diagnostics_files/figure-revealjs/unnamed-chunk-8-1.png" width="960" class="r-stretch"><ul>
 <li class="fragment"><p>Income alone leaves African countries 4.1 years below the line on average, and the Americas 3.7 above</p></li>
 <li class="fragment"><p>Add continent and every continent’s residuals average <strong>exactly</strong> zero: <span class="math inline">\(\mathbf{X}'\mathbf{e} = \mathbf{0}\)</span> has one equation per dummy column</p></li>
-<li class="fragment"><p>Plot residuals against variables you <strong>left out</strong>. A pattern there is a candidate for the model</p></li>
 </ul>
 </section>
 <section id="normality-of-residuals" class="slide level2 smaller">
 <h2>Normality of Residuals</h2>
 
 <img data-src="26_Fit_and_Diagnostics_files/figure-revealjs/unnamed-chunk-10-1.png" width="960" class="r-stretch"><ul>
-<li class="fragment"><p>Deviation in the lower tail — some countries do far worse than predicted</p></li>
+<li class="fragment"><p>Deviation in the lower tail - some countries do far worse than predicted</p></li>
 <li class="fragment"><p><strong>This matters least of all the assumptions.</strong> The CLT means inference is fine in large samples regardless.</p></li>
 </ul>
 <div class="fragment">
@@ -464,8 +454,8 @@ Will Horne
 
 <img data-src="26_Fit_and_Diagnostics_files/figure-revealjs/unnamed-chunk-12-1.png" width="960" class="r-stretch"><p>Point size is Cook’s distance. <strong>The influential cases are high on the vertical axis, not the horizontal one.</strong></p>
 </section>
-<section id="reading-that-plot" class="slide level2 smaller">
-<h2>Reading That Plot</h2>
+<section id="reading-the-plot" class="slide level2 smaller">
+<h2>Reading The Plot</h2>
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top">
@@ -501,12 +491,12 @@ Will Horne
 </div>
 </div>
 <ul>
-<li class="fragment"><p>The <strong>highest-leverage</strong> countries are the very poorest — unusual in <span class="math inline">\(X\)</span>, sitting at the far left of the income range</p></li>
+<li class="fragment"><p>The <strong>highest-leverage</strong> countries are the very poorest: unusual in <span class="math inline">\(X\)</span>, sitting at the far left of the income range</p></li>
 <li class="fragment"><p>But their residuals are tiny. The model predicts them well.</p></li>
 <li class="fragment"><p>So they have <strong>almost no influence</strong>, despite being extreme in <span class="math inline">\(X\)</span></p></li>
 </ul>
 <div class="fragment">
-<p>Compare that to Swaziland and Botswana: ordinary incomes, enormous residuals, and the largest Cook’s distances in the data.</p>
+<p>Compare that to Swaziland and Botswana: ordinary incomes with enormous residuals, and thus the largest Cook’s distances in the data.</p>
 </div>
 </section>
 <section id="cooks-distance" class="slide level2 smaller">
@@ -528,11 +518,11 @@ Will Horne
 <li class="fragment"><p>A common rule flags <span class="math inline">\(D_i &gt; 4/n\)</span>. Here that is 7 countries, every one in sub-Saharan Africa</p></li>
 </ul>
 </section>
-<section id="the-trichotomy" class="slide level2 smaller">
-<h2>The Trichotomy</h2>
+<section id="comparing" class="slide level2 smaller">
+<h2>Comparing</h2>
 <table class="caption-top">
 <colgroup>
-<col style="width: 29%">
+<col style="width: 28%">
 <col style="width: 23%">
 <col style="width: 23%">
 <col style="width: 23%">
@@ -614,7 +604,7 @@ Will Horne
 </div>
 <div class="fragment">
 <ul>
-<li class="fragment"><p>Swaziland, Botswana, Equatorial Guinea, Angola, South Africa — all 20+ years below what income predicts</p></li>
+<li class="fragment"><p>Swaziland, Botswana, Equatorial Guinea, Angola, South Africa - all 20+ years below what income predicts</p></li>
 <li class="fragment"><p>These are not data errors. In 2007 they were among the countries hardest hit by HIV/AIDS.</p></li>
 </ul>
 </div>
@@ -660,25 +650,9 @@ Will Horne
 <li class="fragment"><p>Refit under a reasonable alternative and see whether conclusions move</p></li>
 <li class="fragment"><p>Report what you found, including what did not change</p></li>
 </ol>
-<div class="fragment">
-<p>That last step is what separates a robustness check from p-hacking.</p>
-</div>
 </section>
-<section id="you-try" class="slide level2">
-<h2>You Try</h2>
-<ol type="1">
-<li class="fragment"><p>Fit <code>ft_police ~ ft_blm</code> on the ANES and build a lineup of its residuals. Can a classmate pick out the real panel? What gives it away?</p></li>
-<li class="fragment"><p>Compare <span class="math inline">\(R^2\)</span> and residual standard error for <code>lifeExp ~ gdpPercap</code> versus the logged version.</p></li>
-<li class="fragment"><p>Find the five highest Cook’s distance countries for the logged model. Do you recognize a pattern?</p></li>
-<li class="fragment"><p>Refit without them. Does your substantive conclusion change? Would you report it?</p></li>
-</ol>
-</section>
-<section id="for-next-time" class="slide level2">
-<h2>For Next Time</h2>
-<ul>
-<li class="fragment"><p><strong>Read:</strong> Spirling and Stewart, “What Good Is a Regression?”; Huntington-Klein, Ch. 13</p></li>
-<li class="fragment"><p>Next class: <strong>what regression cannot do</strong> — bad controls, omitted variables, and reading tables critically</p></li>
-</ul>
+<section id="section" class="slide level2">
+<h2></h2>
 
 
 </section></section>
