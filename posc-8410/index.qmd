@@ -62,6 +62,14 @@ Worked answers to the in-class You Try exercises.
 | Nov 9  | Confidence Intervals | [HTML](19_Confidence_Intervals_YouTry_Answers.html){target="_blank"} |
 | Nov 11 | Simple Linear Regression | [HTML](21_Simple_Regression_YouTry_Answers.html){target="_blank"} |
 
+## Problem Set Solutions
+
+Worked solutions to the problem sets.
+
+| Due | Problem Set | Solutions |
+|-----|-------------|-----------|
+| Nov 30 | Problem Set 3 | [HTML](ProblemSet3_Solutions.html){target="_blank"} |
+
 ## Exam Solutions
 
 Worked solutions + interpretations
