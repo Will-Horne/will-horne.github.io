@@ -77,3 +77,4 @@ Worked solutions + interpretations
 | Date | Exam | Solutions |
 |------|------|-----------|
 | Oct 19 | Midterm | [HTML](Midterm_Solutions.html){target="_blank"} |
+| Finals week | Final | [HTML](Final_Solutions.html){target="_blank"} |
